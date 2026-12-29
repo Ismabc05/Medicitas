@@ -1,4 +1,5 @@
 // este middleware se va a encarga de la autenticacion
+const config = require('../config/config');
 const jwt = require("jsonwebtoken")
 
 function authenticateToken(req, res, next) {
@@ -6,7 +7,7 @@ function authenticateToken(req, res, next) {
 
     if(!token) return res.status(401).json({error: "Access Denied, no token provided"})
 
-    jwt.verify(token, process.env.JWT_SECRET, (err, user) => { // verifica el token con nuestra clave
+    jwt.verify(token, config.jwtSecret, (err, user) => { // verifica el token con nuestra clave
         if(err) {
             return res.status(403).json({error: "Invalid Token"})
         }
