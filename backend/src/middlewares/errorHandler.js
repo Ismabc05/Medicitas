@@ -1,3 +1,4 @@
+const config = require('../config/config');
 // este middleware informa de errores
 
 const errorHandler = (err, req, res, next) => {
@@ -15,7 +16,7 @@ const errorHandler = (err, req, res, next) => {
     res.status(statusCode).json({ // la respuesta va a ser el status code, con el mensaje y si la variable de entorno es development tambien se muestra el stack
         CodigoEstado: statusCode,
         mensaje: message,
-        ...(process.env.NODE_ENV === "development" && {stack : err.stack})
+        ...(config.environment === "development" && {stack : err.stack})
     })
 }
 

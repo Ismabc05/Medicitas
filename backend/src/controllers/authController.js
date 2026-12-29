@@ -9,7 +9,11 @@ const register = async (req, res) => {
         await registerUser(email, password, name)
         return res.status(201).json({message: "User registered Succesfully"})
     } catch (error) {
-        return res.status(400).json({error: "El usuario ya existe"})
+        console.error("ERROR REAL DEL REGISTER:", error);
+        res.status(500).json({
+            message: error.message,
+            error: error.stack
+        });
     }
 }
 
